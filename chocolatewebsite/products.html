@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Our Chocolates</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="font-family:Arial; text-align:center; background:#f5e6d3;">
+
+    <h1>🍫 Our Homemade Chocolates</h1>
+<div id="productList"></div>
+
+<script>
+var products = JSON.parse(localStorage.getItem("products")) || [];
+
+var list = document.getElementById("productList");
+
+products.forEach(function(p){
+    list.innerHTML += `
+        <div style="border:1px solid #ccc; padding:15px; width:200px; margin:10px auto; background:white;">
+            <img src="${p.image}" width="150"><br><br>
+            <h3>${p.name}</h3>
+            <p>Price: ₹${p.price}</p>
+            <button style="background:brown; color:white; padding:8px;">Buy Now</button>
+        </div>
+    `;
+});
+</script>
+   
+
+</body>
+</html>

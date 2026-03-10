@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="font-family:Arial; text-align:center; background:#f5e6d3;">
+
+    <h1>🙋 Customer Login</h1>
+
+    <input type="text" id="cuser" placeholder="Username"
+           style="width:250px; padding:8px;"><br><br>
+
+    <input type="password" id="cpass" placeholder="Password"
+           style="width:250px; padding:8px;"><br><br>
+
+    <button onclick="customerLogin()"
+            style="padding:10px 20px; background:brown; color:white;">
+            Login
+    </button>
+
+    <p id="cerror" style="color:red;"></p>
+
+<script>
+function customerLogin(){
+    var u = document.getElementById("cuser").value;
+    var p = document.getElementById("cpass").value;
+
+    if(u === "customer" && p === "1234"){
+        window.location.href = "products.html";
+    } else {
+        document.getElementById("cerror").innerText = "Wrong Username or Password";
+    }
+}
+</script>
+
+</body>
+</html>

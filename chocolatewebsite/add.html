@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Chocolate</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="font-family:Arial; text-align:center;">
+
+    <h1>🍫 Add New Chocolate</h1>
+
+    <input type="text" placeholder="Chocolate Name" style="padding:8px; width:250px;"><br><br>
+
+    <input type="text" placeholder="Price" style="padding:8px; width:250px;"><br><br>
+
+    <input type="file"><br><br>
+
+    <button onclick="addProduct()" style="padding:10px 20px; background:brown; color:white;">Add Product</button>
+<script>
+function addProduct(){
+    var name = document.querySelector('input[placeholder="Chocolate Name"]').value;
+    var price = document.querySelector('input[placeholder="Price"]').value;
+    var imageInput = document.querySelector('input[type="file"]');
+    var file = imageInput.files[0];
+
+    if(!file){
+        alert("Please select image");
+        return;
+    }
+
+    var reader = new FileReader();
+    reader.onload = function(){
+        var products = JSON.parse(localStorage.getItem("products")) || [];
+        products.push({name:name, price:price, image:reader.result});
+        localStorage.setItem("products", JSON.stringify(products));
+        alert("Chocolate Added Successfully 🍫");
+    };
+    reader.readAsDataURL(file);
+}
+</script>
+</body>
+</html>

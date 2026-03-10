@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<br>
+<a href="products.html">
+    <button style="padding:8px 15px;">🛒 View Chocolates</button>
+</a>
+<br><br>
+<head>
+    <title>My Chocolate Shop</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="background:#f5e6d3; font-family:Arial; text-align:center;">
+   <div style="background:white; width:300px; margin:40px auto; padding:20px; border-radius:10px;">
+    <h2>Admin Login</h2>
+ 
+    <input type="text" placeholder="Username"
+       style="width:250px; padding:8px; box-sizing:border-box;">
+<br><br>
+
+ <div style="position:relative; width:250px; margin:auto;">
+  <input type="password" id="pass" placeholder="Password"
+         style="width:100%; padding:8px; padding-right:40px; box-sizing:border-box;">
+  
+  <button onclick="togglePass()" 
+          style="position:absolute; right:8px; top:6px; border:none; background:none; cursor:pointer;">
+          👁
+  </button>
+</div>
+<br>
+
+  <button onclick="checkLogin()" style="padding:8px 15px; background:brown; color:white;">Login</button>
+  <p id="error" style="color:red;"></p>
+<br>
+<a href="customer-login.html">
+<button style="padding:8px 15px;">🙋 Customer Login</button>
+</a>
+<br><br>
+<script>
+function checkLogin() {
+    var user = document.querySelector('input[type="text"]').value;
+    var pass = document.querySelector('input[type="password"]').value;
+
+    if(user === "admin" && pass === "1234") {
+        window.location.href = "admin.html";
+    } else {
+        document.getElementById("error").innerText = "Wrong Username or Password!";
+    }
+}
+</script>
+</div>
+
+</body>
+</html>
